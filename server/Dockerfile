@@ -5,12 +5,13 @@ COPY package*.json ./
 
 RUN npm ci
 
+COPY tsconfig.json ./
 COPY prisma ./prisma
 COPY prisma.config.ts ./
 RUN npx prisma generate
 
 
-COPY tsconfig.json ./
+
 COPY src ./src
 RUN npx tsc
 
